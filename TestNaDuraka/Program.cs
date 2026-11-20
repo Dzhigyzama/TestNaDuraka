@@ -146,5 +146,6 @@ namespace TestNaDuraka
             return result;
         }
         #endregion 
+        // qwerty
     }
 }
