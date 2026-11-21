@@ -145,8 +145,6 @@ namespace TestNaDuraka
             }
             return result;
         }
-        #endregion 
-        // qwerty
-            // qwert
+        #endregion
     }
 }
