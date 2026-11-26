@@ -1,6 +1,7 @@
 ﻿using System;
+using System.Runtime.Serialization;
 
-namespace TestNaDuraka
+namespace Dzhigyzama_iron_programer
 {
     internal class Program
     {
@@ -13,11 +14,12 @@ namespace TestNaDuraka
 
             #region Выполнение повторного теста (при желании пользователя)
             string suggestionRetakeTest = "Да";
-            while (suggestionRetakeTest == "Да")
+            while (suggestionRetakeTest == "Да" || suggestionRetakeTest == "да" || suggestionRetakeTest == "ДА")
             {
                 PassingTest(username);
                 Console.Write("Если хотите перепройти тест, то введите в поле \"Да\", если не хотите - \"Нет\": ");
                 suggestionRetakeTest = Console.ReadLine();
+                Console.WriteLine();
             }
             #endregion
 
@@ -30,7 +32,7 @@ namespace TestNaDuraka
                 "Сколько будет 2 + 2 * 2?",
                 "Бревно нужно распилить на 10 частей. Сколько надо сделать распилов?",
                 "На двух руках 10 пальцев. Сколько пальцев на 5 руках?",
-                "Укол делают каждые полчаса. Сколько нужно минут для трёх минут?",
+                "Укол делают каждые полчаса. Сколько нужно минут для трёх уколов?",
                 "5 свечей горело, 2 потухли. Сколько свечей осталось?"
             };
             string[] answers =
@@ -39,27 +41,27 @@ namespace TestNaDuraka
                 "9",
                 "25",
                 "60",
-                "3"
+                "2"
             };
             #endregion
 
             #region Вопрос-ответ-подсчёт
-            List<int> answersingQuestions = new List<int>();
+            List<int> usingRandomNumbers = new List<int>();
             int countOfTrueAnswer = 0;
             var rand = new Random();
             for (int i = 0; i < questions.Length; i++)
             {
                 int item = rand.Next(questions.Length);
-                if (answersingQuestions.Contains(item) == false)
+                if (usingRandomNumbers.Contains(item) == false)
                 {
-                    string answer = InputAnswer(questions, answers, countOfTrueAnswer, item);
+                    countOfTrueAnswer = InputAndCheckingAnswer(countOfTrueAnswer, item, questions, answers);
                 }
                 else
                 {
                     i--;
                 }
 
-                answersingQuestions.Add(item);
+                usingRandomNumbers.Add(item);
             }
             #endregion
 
@@ -103,9 +105,9 @@ namespace TestNaDuraka
             }
             #endregion
         }
-        static string InputAnswer(string[] questions, string[] answers, int countOfTrueAnswer, int item)
-        #region Вопрос-ответ
+        static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
         {
+            #region Вывод вопроса - ввод ответа - двойная проверка ответа
             Console.WriteLine(questions[item]);
 
             string answer = Console.ReadLine();
@@ -127,10 +129,9 @@ namespace TestNaDuraka
             {
                 countOfTrueAnswer++;
             }
-
-            return answer;
+            return countOfTrueAnswer;
+            #endregion
         }
-        #endregion
 
         static bool CheckDurak(string answer)
         #region Проверка на дурака (true - дурак, false - нет)
@@ -141,6 +142,10 @@ namespace TestNaDuraka
                 if (item >= '0' && item <= '9')
                 {
                     result = false;
+                }
+                else
+                {
+                    break;
                 }
             }
             return result;
