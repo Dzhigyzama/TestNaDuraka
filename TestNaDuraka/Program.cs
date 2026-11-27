@@ -16,7 +16,8 @@ namespace Dzhigyzama_iron_programer
             string suggestionRetakeTest = "Да";
             while (suggestionRetakeTest == "Да" || suggestionRetakeTest == "да" || suggestionRetakeTest == "ДА")
             {
-                PassingTest(username);
+                int countOfTrueAnswer = PassingTest();
+                OutputDiagnozise(username, countOfTrueAnswer);
                 Console.Write("Если хотите перепройти тест, то введите в поле \"Да\", если не хотите - \"Нет\": ");
                 suggestionRetakeTest = Console.ReadLine();
                 Console.WriteLine();
@@ -24,7 +25,7 @@ namespace Dzhigyzama_iron_programer
             #endregion
 
         }
-        static void PassingTest(string username)
+        static int PassingTest()
         {
             #region Банк вопросов и ответов
             string[] questions =
@@ -63,8 +64,59 @@ namespace Dzhigyzama_iron_programer
 
                 usingRandomNumbers.Add(item);
             }
+            return countOfTrueAnswer;
             #endregion
+        }
+        static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
+        {
+            #region Вывод вопроса - ввод ответа - двойная проверка ответа
+            Console.WriteLine(questions[item]);
 
+            string answer = Console.ReadLine();
+
+            bool flagDurak = CheckDurak(answer);
+
+            while (flagDurak)
+            {
+                Console.Write("Введите верное значение (число): ");
+                answer = Console.ReadLine();
+                flagDurak = CheckDurak(answer);
+                if (flagDurak == false)
+                {
+                    break;
+                }
+            }
+
+            if (answer == answers[item])
+            {
+                countOfTrueAnswer++;
+            }
+            return countOfTrueAnswer;
+            #endregion
+        }
+
+        static bool CheckDurak(string answer)
+        #region Проверка на дурака (true - дурак, false - нет)
+        {
+            bool result = true;
+            foreach (char item in answer)
+            {
+                if (item >= '0' && item <= '9')
+                {
+                    result = false;
+                }
+                else
+                {
+                    result = true;
+                    break;
+                }
+            }
+            return result;
+        }
+        #endregion
+
+        static void OutputDiagnozise(string username, int countOfTrueAnswer)
+        {
             #region Вывод диагноза
             Console.Write($"{username}, у вас {countOfTrueAnswer} ");
             if (countOfTrueAnswer == 1)
@@ -105,51 +157,5 @@ namespace Dzhigyzama_iron_programer
             }
             #endregion
         }
-        static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
-        {
-            #region Вывод вопроса - ввод ответа - двойная проверка ответа
-            Console.WriteLine(questions[item]);
-
-            string answer = Console.ReadLine();
-
-            bool flagDurak = CheckDurak(answer);
-
-            while (flagDurak == true)
-            {
-                Console.Write("Введите верное значение (число): ");
-                answer = Console.ReadLine();
-                flagDurak = CheckDurak(answer);
-                if (flagDurak == false)
-                {
-                    break;
-                }
-            }
-
-            if (answer == answers[item])
-            {
-                countOfTrueAnswer++;
-            }
-            return countOfTrueAnswer;
-            #endregion
-        }
-
-        static bool CheckDurak(string answer)
-        #region Проверка на дурака (true - дурак, false - нет)
-        {
-            bool result = true;
-            foreach (char item in answer)
-            {
-                if (item >= '0' && item <= '9')
-                {
-                    result = false;
-                }
-                else
-                {
-                    break;
-                }
-            }
-            return result;
-        }
-        #endregion
     }
 }
