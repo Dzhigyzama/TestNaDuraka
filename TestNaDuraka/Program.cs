@@ -1,12 +1,10 @@
-﻿using System;
-using System.Runtime.Serialization;
-
-namespace Dzhigyzama_iron_programer
+﻿namespace TestNaDuraka
 {
     internal class Program
     {
         static void Main(string[] args)
         {
+            Console.WriteLine("Hello, World!");
             #region Ввод данных пользователя
             Console.Write("Введите имя пользователя: ");
             string username = Console.ReadLine();
@@ -16,8 +14,14 @@ namespace Dzhigyzama_iron_programer
             string suggestionRetakeTest = "Да";
             while (suggestionRetakeTest == "Да" || suggestionRetakeTest == "да" || suggestionRetakeTest == "ДА")
             {
-                int countOfTrueAnswer = PassingTest();
-                OutputDiagnozise(username, countOfTrueAnswer);
+                double determinantOfDiagnozise = PassingTest(); // определитель диагноза
+                //[0; 0,2) - Идиот
+                //[0,2; 0,4) - Кретин
+                //[0,4; 0,6) - Дурак
+                //[0,6; 0,8) - Нормальный
+                //[0,8; 1) - Талант
+                //1 - Гений
+                OutputDiagnozise(username, determinantOfDiagnozise);
                 Console.Write("Если хотите перепройти тест, то введите в поле \"Да\", если не хотите - \"Нет\": ");
                 suggestionRetakeTest = Console.ReadLine();
                 Console.WriteLine();
@@ -25,7 +29,7 @@ namespace Dzhigyzama_iron_programer
             #endregion
 
         }
-        static int PassingTest()
+        static double PassingTest()
         {
             #region Банк вопросов и ответов
             string[] questions =
@@ -48,7 +52,10 @@ namespace Dzhigyzama_iron_programer
 
             #region Вопрос-ответ-подсчёт
             List<int> usingRandomNumbers = new List<int>();
-            int countOfTrueAnswer = 0;
+
+            int countOfTrueAnswer = 0; // кол-во правильных ответов
+            int countOfAllQuestions = questions.Length; // кол-во вопросов
+
             var rand = new Random();
             for (int i = 0; i < questions.Length; i++)
             {
@@ -64,7 +71,9 @@ namespace Dzhigyzama_iron_programer
 
                 usingRandomNumbers.Add(item);
             }
-            return countOfTrueAnswer;
+
+            double determinantOfDiagnozise = (double)countOfTrueAnswer / countOfAllQuestions;
+            return determinantOfDiagnozise;
             #endregion
         }
         static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
@@ -115,45 +124,35 @@ namespace Dzhigyzama_iron_programer
         }
         #endregion
 
-        static void OutputDiagnozise(string username, int countOfTrueAnswer)
+        static void OutputDiagnozise(string username, double determinantOfDiagnozise)
         {
             #region Вывод диагноза
-            Console.Write($"{username}, у вас {countOfTrueAnswer} ");
-            if (countOfTrueAnswer == 1)
+            double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero);
+
+            Console.Write($"{username}, у вас {resultPercent}% правильных ответов: ");
+            if (determinantOfDiagnozise >= 0 && determinantOfDiagnozise < 0.2)
             {
-                Console.Write("правильный ответ: ");
+                Console.WriteLine("Вы - идиот");
             }
-            else if (countOfTrueAnswer == 5)
+            else if (determinantOfDiagnozise >= 0.2 && determinantOfDiagnozise < 0.4)
             {
-                Console.Write("правильных ответов: ");
+                Console.WriteLine("Вы - кретин");
             }
-            else
+            else if (determinantOfDiagnozise >= 0.4 && determinantOfDiagnozise < 0.6)
             {
-                Console.Write("правильных ответа: ");
+                Console.WriteLine("Вы - дурак");
             }
-            if (countOfTrueAnswer == 0)
+            else if (determinantOfDiagnozise >= 0.6 && determinantOfDiagnozise < 0.8)
             {
-                Console.WriteLine("Идиот");
+                Console.WriteLine("Вы - нормальный");
             }
-            else if (countOfTrueAnswer == 1)
+            else if (determinantOfDiagnozise >= 0.8 && determinantOfDiagnozise < 1)
             {
-                Console.WriteLine("Кретин");
-            }
-            else if (countOfTrueAnswer == 2)
-            {
-                Console.WriteLine("Дурак");
-            }
-            else if (countOfTrueAnswer == 3)
-            {
-                Console.WriteLine("Нормальный");
-            }
-            else if (countOfTrueAnswer == 4)
-            {
-                Console.WriteLine("Талант!");
+                Console.WriteLine("Вы - талант!");
             }
             else
             {
-                Console.WriteLine("Гений!");
+                Console.WriteLine("Вы - гений!");
             }
             #endregion
         }
