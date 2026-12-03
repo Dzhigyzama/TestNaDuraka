@@ -51,7 +51,6 @@
             }; // ответы
             #endregion
 
-            #region Вопрос-ответ-подсчёт
             List<int> usingRandomNumbers = new List<int>();
             // список использованных случайных чисел, которые нужны, для того чтобы выводить впорос, который не повториться ни с одним из предыдущих
 
@@ -77,11 +76,9 @@
 
             double determinantOfDiagnozise = (double)countOfTrueAnswer / countOfAllQuestions; // определитель диагноза
             return determinantOfDiagnozise;
-            #endregion
         }
         static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
         {
-            #region Вывод вопроса - ввод ответа - двойная проверка ответа
             Console.WriteLine(questions[item]); // вывод вопроса
 
             string answer = Console.ReadLine(); // ввод ответа
@@ -104,11 +101,9 @@
                 countOfTrueAnswer++;
             }
             return countOfTrueAnswer;
-            #endregion
-        }
+        } // функция, выводящая вопрос, принимающая ответ, проверяющяя его, возвращающяя кол-во правильных ответов
 
-        static bool CheckDurak(string answer)
-        #region Проверка на дурака (true - дурак, false - нет)
+        static bool CheckDurak(string answer) // функция проверки на наличие нецифры 
         {
             bool result = true; // пусть нецифра существует в строке
             foreach (char item in answer) // цикл, перебирающий сиволы в строке
@@ -125,9 +120,8 @@
             }
             return result;
         }
-        #endregion
 
-        static void OutputDiagnozise(string username, double determinantOfDiagnozise)
+        static void OutputDiagnozise(string username, double determinantOfDiagnozise) // функция вывода диагноза
         {
             #region Вывод диагноза
             double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero); // перевод определителя в проценты, округлённые до сотых
