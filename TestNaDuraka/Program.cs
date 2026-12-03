@@ -30,7 +30,8 @@
             #endregion
 
         }
-        static double DeterminantСalculation() // функция, возвращающая определитель
+        #region функция, возвращающая определитель диагноза
+        static double DeterminantСalculation()
         {
             #region Банк вопросов и ответов
             string[] questions =
@@ -58,7 +59,7 @@
             int countOfAllQuestions = questions.Length; // кол-во вопросов
 
             var rand = new Random(); // само случайное число
-            for (int i = 0; i < questions.Length; i++) // цикл, в котором программа высчитывает кол-во правильных ответов
+            for (int i = 0; i < questions.Length; i++) // цикл, в котором программа высчитывает кол-во правильных ответов, на неповторяющиеся вопросы
             {
                 int item = rand.Next(questions.Length); // индекс, присваивающий значение случайного числа
 
@@ -71,12 +72,15 @@
                     i--; // сброс итерации
                 }
 
-                usingRandomNumbers.Add(item); // добавление использонного индекса (вопроса, на который программа получила ответ) в usingRandomNumbers 
+                usingRandomNumbers.Add(item); // добавление использонного индекса вопроса, на который программа получила ответ, в usingRandomNumbers 
             }
 
             double determinantOfDiagnozise = (double)countOfTrueAnswer / countOfAllQuestions; // определитель диагноза
             return determinantOfDiagnozise;
         }
+        #endregion
+
+        #region функция, выводящая вопрос, принимающая ответ, проверяющяя его, возвращающяя кол-во правильных ответов
         static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
         {
             Console.WriteLine(questions[item]); // вывод вопроса
@@ -101,14 +105,16 @@
                 countOfTrueAnswer++;
             }
             return countOfTrueAnswer;
-        } // функция, выводящая вопрос, принимающая ответ, проверяющяя его, возвращающяя кол-во правильных ответов
+        }
+        #endregion
 
-        static bool CheckDurak(string answer) // функция проверки на наличие нецифры 
+        #region функция проверки на наличие нецифры 
+        static bool CheckDurak(string answer)
         {
             bool result = true; // пусть нецифра существует в строке
             foreach (char item in answer) // цикл, перебирающий сиволы в строке
             {
-                if (item >= '0' && item <= '9') // фильтрБ который проверяет: является ли символ цифрой
+                if (item >= '0' && item <= '9') // фильтр, который проверяет: является ли символ цифрой
                 {
                     result = false; // нецифры нет 
                 }
@@ -120,10 +126,11 @@
             }
             return result;
         }
+        #endregion
 
-        static void OutputDiagnozise(string username, double determinantOfDiagnozise) // функция вывода диагноза
+        #region функция вывода диагноза
+        static void OutputDiagnozise(string username, double determinantOfDiagnozise)
         {
-            #region Вывод диагноза
             double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero); // перевод определителя в проценты, округлённые до сотых
 
             Console.Write($"{username}, у вас {resultPercent}% правильных ответов: ");
@@ -151,7 +158,7 @@
             {
                 Console.WriteLine("Вы - гений!");
             }
-            #endregion
         }
+        #endregion
     }
 }
