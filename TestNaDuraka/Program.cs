@@ -6,29 +6,31 @@
         {
             #region Ввод данных пользователя
             Console.Write("Введите имя пользователя: ");
-            string username = Console.ReadLine();
+            string username = Console.ReadLine(); // имя пользователя
             #endregion
 
             #region Выполнение повторного теста (при желании пользователя)
-            string suggestionRetakeTest = "Да";
+            string suggestionRetakeTest = "Да"; // согласие
             while (suggestionRetakeTest == "Да" || suggestionRetakeTest == "да" || suggestionRetakeTest == "ДА")
             {
-                double determinantOfDiagnozise = PassingTest(); // определитель диагноза
-                //[0; 0,2) - Идиот
-                //[0,2; 0,4) - Кретин
-                //[0,4; 0,6) - Дурак
-                //[0,6; 0,8) - Нормальный
-                //[0,8; 1) - Талант
-                //1 - Гений
-                OutputDiagnozise(username, determinantOfDiagnozise);
+                double determinantOfDiagnozise = DeterminantСalculation(); // определитель диагноза
+                /*
+                [0; 0,2) -Идиот
+                [0, 2; 0,4) -Кретин
+                [0, 4; 0,6) -Дурак
+                [0, 6; 0,8) -Нормальный
+                [0, 8; 1) -Талант
+                1 - Гений
+                */
+                OutputDiagnozise(username, determinantOfDiagnozise); // вывод диагноза
                 Console.Write("Если хотите перепройти тест, то введите в поле \"Да\": ");
-                suggestionRetakeTest = Console.ReadLine();
+                suggestionRetakeTest = Console.ReadLine(); // ввод согласия
                 Console.WriteLine();
             }
             #endregion
 
         }
-        static double PassingTest()
+        static double DeterminantСalculation() // функция, возвращающая определитель
         {
             #region Банк вопросов и ответов
             string[] questions =
@@ -38,7 +40,7 @@
                 "На двух руках 10 пальцев. Сколько пальцев на 5 руках?",
                 "Укол делают каждые полчаса. Сколько нужно минут для трёх уколов?",
                 "5 свечей горело, 2 потухли. Сколько свечей осталось?"
-            };
+            }; // вопросы
             string[] answers =
             {
                 "6",
@@ -46,56 +48,58 @@
                 "25",
                 "60",
                 "2"
-            };
+            }; // ответы
             #endregion
 
             #region Вопрос-ответ-подсчёт
             List<int> usingRandomNumbers = new List<int>();
+            // список использованных случайных чисел, которые нужны, для того чтобы выводить впорос, который не повториться ни с одним из предыдущих
 
             int countOfTrueAnswer = 0; // кол-во правильных ответов
             int countOfAllQuestions = questions.Length; // кол-во вопросов
 
-            var rand = new Random();
-            for (int i = 0; i < questions.Length; i++)
+            var rand = new Random(); // само случайное число
+            for (int i = 0; i < questions.Length; i++) // цикл, в котором программа высчитывает кол-во правильных ответов
             {
-                int item = rand.Next(questions.Length);
-                if (usingRandomNumbers.Contains(item) == false)
+                int item = rand.Next(questions.Length); // индекс, присваивающий значение случайного числа
+
+                if (usingRandomNumbers.Contains(item) == false) // фильтр наличия индекса в списке usingRandomNumbers, если его нет, то выполняется вычисление countOfTrueAnswer, иначе итерация цикла сбрасывается
                 {
                     countOfTrueAnswer = InputAndCheckingAnswer(countOfTrueAnswer, item, questions, answers);
                 }
                 else
                 {
-                    i--;
+                    i--; // сброс итерации
                 }
 
-                usingRandomNumbers.Add(item);
+                usingRandomNumbers.Add(item); // добавление использонного индекса (вопроса, на который программа получила ответ) в usingRandomNumbers 
             }
 
-            double determinantOfDiagnozise = (double)countOfTrueAnswer / countOfAllQuestions;
+            double determinantOfDiagnozise = (double)countOfTrueAnswer / countOfAllQuestions; // определитель диагноза
             return determinantOfDiagnozise;
             #endregion
         }
         static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
         {
             #region Вывод вопроса - ввод ответа - двойная проверка ответа
-            Console.WriteLine(questions[item]);
+            Console.WriteLine(questions[item]); // вывод вопроса
 
-            string answer = Console.ReadLine();
+            string answer = Console.ReadLine(); // ввод ответа
 
-            bool flagDurak = CheckDurak(answer);
+            bool flagDurak = CheckDurak(answer); // флаг, проверяющий ответ на наличие нечисел, если их нет то false, иначе - true
 
-            while (flagDurak)
+            while (flagDurak) // если ответ имеет нецифры, то будет выплняться бесконечный цикл, пока пользователь не введёт число
             {
                 Console.Write("Введите верное значение (число): ");
                 answer = Console.ReadLine();
-                flagDurak = CheckDurak(answer);
+                flagDurak = CheckDurak(answer); // проверка на нецифры
                 if (flagDurak == false)
                 {
                     break;
                 }
             }
 
-            if (answer == answers[item])
+            if (answer == answers[item]) // фильтр, проверяющий правильность ответа, если правильный, то счётчик увеличивается
             {
                 countOfTrueAnswer++;
             }
@@ -106,16 +110,16 @@
         static bool CheckDurak(string answer)
         #region Проверка на дурака (true - дурак, false - нет)
         {
-            bool result = true;
-            foreach (char item in answer)
+            bool result = true; // пусть нецифра существует в строке
+            foreach (char item in answer) // цикл, перебирающий сиволы в строке
             {
-                if (item >= '0' && item <= '9')
+                if (item >= '0' && item <= '9') // фильтрБ который проверяет: является ли символ цифрой
                 {
-                    result = false;
+                    result = false; // нецифры нет 
                 }
                 else
                 {
-                    result = true;
+                    result = true; // нецифра есть
                     break;
                 }
             }
@@ -126,7 +130,7 @@
         static void OutputDiagnozise(string username, double determinantOfDiagnozise)
         {
             #region Вывод диагноза
-            double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero);
+            double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero); // перевод определителя в проценты, округлённые до сотых
 
             Console.Write($"{username}, у вас {resultPercent}% правильных ответов: ");
             if (determinantOfDiagnozise >= 0 && determinantOfDiagnozise < 0.2)
