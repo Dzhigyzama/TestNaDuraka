@@ -4,7 +4,6 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
             #region Ввод данных пользователя
             Console.Write("Введите имя пользователя: ");
             string username = Console.ReadLine();
@@ -22,7 +21,7 @@
                 //[0,8; 1) - Талант
                 //1 - Гений
                 OutputDiagnozise(username, determinantOfDiagnozise);
-                Console.Write("Если хотите перепройти тест, то введите в поле \"Да\", если не хотите - \"Нет\": ");
+                Console.Write("Если хотите перепройти тест, то введите в поле \"Да\": ");
                 suggestionRetakeTest = Console.ReadLine();
                 Console.WriteLine();
             }
