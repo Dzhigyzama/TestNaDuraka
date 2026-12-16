@@ -6,8 +6,13 @@ namespace TestNaDuraka
         static void Main(string[] args)
         {
             #region Ввод данных пользователя
-            Console.Write("Введите имя пользователя: ");
+            Console.Write("Введите имя пользователя (не более 15 символов): ");
             string username = Console.ReadLine(); // имя пользователя
+            while (username.Length > 15)
+            {
+                Console.Write("Неверно, попробуйте снова: ");
+                username = Console.ReadLine();
+            }
             #endregion
 
             #region Выполнение повторного теста (при желании пользователя)
@@ -34,38 +39,22 @@ namespace TestNaDuraka
             #endregion
 
         }
-        #region функция, возвращающая определитель диагноза
+        #region Определитель диагноза
         static double DeterminantСalculation()
         {
-            #region Банк вопросов и ответов
-            var questions = new List<string>
-            {
-                "Сколько будет 2 + 2 * 2?",
-                "Бревно нужно распилить на 10 частей. Сколько надо сделать распилов?",
-                "На двух руках 10 пальцев. Сколько пальцев на 5 руках?",
-                "Укол делают каждые полчаса. Сколько нужно минут для трёх уколов?",
-                "5 свечей горело, 2 потухли. Сколько свечей осталось?"
-            }; // вопросы
-            var answers = new List<string>
-            {
-                "6",
-                "9",
-                "25",
-                "60",
-                "2"
-            }; // ответы
-            #endregion
+            string[] questions = File.ReadAllLines("Вопросы.txt");
+            string[] answers = File.ReadAllLines("Ответы.txt");
 
             List<int> usingRandomNumbers = new List<int>();
             // список использованных случайных чисел, которые нужны, для того чтобы выводить впорос, который не повториться ни с одним из предыдущих
 
             int countOfTrueAnswer = 0; // кол-во правильных ответов
-            int countOfAllQuestions = questions.Count; // кол-во вопросов
+            int countOfAllQuestions = questions.Length; // кол-во вопросов
 
             var rand = new Random(); // само случайное число
-            for (int i = 0; i < questions.Count; i++) // цикл, в котором программа высчитывает кол-во правильных ответов, на неповторяющиеся вопросы
+            for (int i = 0; i < questions.Length; i++) // цикл, в котором программа высчитывает кол-во правильных ответов, на неповторяющиеся вопросы
             {
-                int item = rand.Next(questions.Count); // индекс, присваивающий значение случайного числа
+                int item = rand.Next(questions.Length); // индекс, присваивающий значение случайного числа
 
                 if (usingRandomNumbers.Contains(item) == false) // фильтр наличия индекса в списке usingRandomNumbers, если его нет, то выполняется вычисление countOfTrueAnswer, иначе итерация цикла сбрасывается
                 {
@@ -84,8 +73,8 @@ namespace TestNaDuraka
         }
         #endregion
 
-        #region функция, выводящая вопрос, принимающая ответ, проверяющяя его, возвращающяя кол-во правильных ответов
-        static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, List<string> questions, List<string> answers)
+        #region Подсчёт кол-ва правильных ответов
+        static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
         {
             Console.WriteLine(questions[item]); // вывод вопроса
 
@@ -112,27 +101,30 @@ namespace TestNaDuraka
         }
         #endregion
 
-        #region функция проверки на наличие нецифры 
+        #region Проверки на наличие нецифры 
         static bool CheckDurak(string answer)
         {
             bool result = true; // пусть нецифра существует в строке
-            foreach (char item in answer) // цикл, перебирающий сиволы в строке
+            if (answer[0] != '0')
             {
-                if (item >= '0' && item <= '9') // фильтр, который проверяет: является ли символ цифрой
+                foreach (char item in answer) // цикл, перебирающий сиволы в строке
                 {
-                    result = false; // нецифры нет 
-                }
-                else
-                {
-                    result = true; // нецифра есть
-                    break;
+                    if (item >= '0' && item <= '9') // фильтр, который проверяет: является ли символ цифрой
+                    {
+                        result = false; // нецифры нет 
+                    }
+                    else
+                    {
+                        result = true; // нецифра есть
+                        break;
+                    }
                 }
             }
             return result;
         }
         #endregion
 
-        #region функция проверки согласия на положительный ответ
+        #region Проверка согласия на положительный ответ
         static bool CheckingYesSuggestion(string strInput)
         {
             #region банк согласий
@@ -199,36 +191,93 @@ namespace TestNaDuraka
         }
         #endregion
 
-        #region функция вывода диагноза
+        #region Вывод диагноза
         static void OutputDiagnozise(string username, double determinantOfDiagnozise)
         {
             double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero); // перевод определителя в проценты, округлённые до сотых
 
             Console.Write($"{username}, у вас {resultPercent}% правильных ответов: ");
+            string diagnosis;
             if (determinantOfDiagnozise >= 0 && determinantOfDiagnozise < 0.2)
             {
-                Console.WriteLine("Вы - идиот");
+                diagnosis = "Идиот";
             }
             else if (determinantOfDiagnozise >= 0.2 && determinantOfDiagnozise < 0.4)
             {
-                Console.WriteLine("Вы - кретин");
+                diagnosis = "Кретин";
             }
             else if (determinantOfDiagnozise >= 0.4 && determinantOfDiagnozise < 0.6)
             {
-                Console.WriteLine("Вы - дурак");
+                diagnosis = "Дурак";
             }
             else if (determinantOfDiagnozise >= 0.6 && determinantOfDiagnozise < 0.8)
             {
-                Console.WriteLine("Вы - нормальный");
+                diagnosis = "Нормальный";
             }
             else if (determinantOfDiagnozise >= 0.8 && determinantOfDiagnozise < 1)
             {
-                Console.WriteLine("Вы - талант!");
+                diagnosis = "Талант!";
             }
             else
             {
-                Console.WriteLine("Вы - гений!");
+                diagnosis = "Гений!";
             }
+            Console.WriteLine($"Вы - {diagnosis}");
+
+            PasteInTable(username, resultPercent, diagnosis);
+        }
+        #endregion
+
+        #region Сохранение результатов в таблицу
+        static void PasteInTable(string username, double resultPercent, string diagnosis)
+        {
+            string input = "+-------------------+------------+----------+";
+            string[] array = input.Split("+");
+            string line = "";
+            string[] category =
+            {
+                $"{username}",
+                $"{resultPercent}",
+                $"{diagnosis}"
+            };
+            for (int i = 0; i < category.Length; i++)
+            {
+                line += f(array[i + 1], category[i]);
+            }
+            line += "|";
+            line += "\n+-------------------+------------+----------+";
+
+            File.AppendAllText("Сохранённые диагнозы.txt", $"\n{line}");
+        }
+        static string f(string kolona, string name)
+        {
+            string table = "|";
+            int dif = kolona.Length - name.Length;
+            if (dif % 2 == 0)
+            {
+                for (int i = 0; i < dif / 2; i++)
+                {
+                    table += ' ';
+                }
+                table += name;
+                for (int i = 0; i < dif / 2; i++)
+                {
+                    table += ' ';
+                }
+            }
+            else
+            {
+                for (int i = 0; i < Math.Ceiling((double)dif / 2); i++)
+                {
+                    table += ' ';
+                }
+                table += name;
+                for (int i = 0; i < dif / 2; i++)
+                {
+                    table += ' ';
+                }
+            }
+            return table;
         }
         #endregion
     }
