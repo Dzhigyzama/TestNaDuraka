@@ -25,6 +25,7 @@ namespace TestNaDuraka
                 Console.WriteLine("4, чтобы выйти");
 
                 string userInput = Console.ReadLine();
+                Console.WriteLine();
                 if (userInput == "1")
                 {
                     ExecutionTest(username);
@@ -73,8 +74,8 @@ namespace TestNaDuraka
             #region Определитель диагноза
             static double DeterminantСalculation()
             {
-                string[] questions = File.ReadAllLines("Вопросы.txt");
-                string[] answers = File.ReadAllLines("Ответы.txt");
+                string[] questions = File.ReadAllLines(@"..\..\..\" + "Вопросы.txt");
+                string[] answers = File.ReadAllLines(@"..\..\..\" + "Ответы.txt");
 
                 List<int> usingRandomNumbers = new List<int>();
                 // список использованных случайных чисел, которые нужны, для того чтобы выводить впорос, который не повториться ни с одним из предыдущих
@@ -278,7 +279,7 @@ namespace TestNaDuraka
                 line += "|";
                 line += "\n+-------------------+------------+----------+";
 
-                File.AppendAllText("Сохранённые диагнозы.txt", $"\n{line}");
+                File.AppendAllText(@"..\..\..\" + "Сохранённые диагнозы.txt", $"\n{line}");
             }
             static string BuildingTable(string kolona, string name)
             {
@@ -315,7 +316,7 @@ namespace TestNaDuraka
             #region Вывод таблицы
             static void PrintTable()
             {
-                string path = "Сохранённые диагнозы.txt";
+                string path = @"..\..\..\" + "Сохранённые диагнозы.txt";
                 string[] linesOfTable = File.ReadAllLines(path);
 
                 foreach (string line in linesOfTable)
@@ -333,8 +334,8 @@ namespace TestNaDuraka
                 Console.Write("Введите ответ на него: ");
                 string inputAnswer = Console.ReadLine();
 
-                File.AppendAllText("Вопросы.txt", inputQuestion);
-                File.AppendAllText("Ответы.txt", inputAnswer);
+                File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + inputQuestion);
+                File.AppendAllText(@"..\..\..\" + "Ответы.txt", Environment.NewLine + inputAnswer);
             }
             #endregion
         }
