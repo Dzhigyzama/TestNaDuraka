@@ -23,6 +23,7 @@ namespace TestNaDuraka
                 Console.WriteLine("2, чтобь посмотреть таблицу результатов пользователей");
                 Console.WriteLine("3, чтобы добавить вопрос и ответ на него");
                 Console.WriteLine("4, чтобы выйти");
+                Console.WriteLine();
 
                 string userInput = Console.ReadLine();
                 Console.WriteLine();
@@ -108,7 +109,7 @@ namespace TestNaDuraka
             #region Подсчёт кол-ва правильных ответов
             static int InputAndCheckingAnswer(int countOfTrueAnswer, int item, string[] questions, string[] answers)
             {
-                Console.WriteLine(questions[item]); // вывод вопроса
+                Console.Write(questions[item] + " : "); // вывод вопроса
 
                 string answer = Console.ReadLine(); // ввод ответа
 
@@ -226,6 +227,7 @@ namespace TestNaDuraka
             #region Вывод диагноза
             static void OutputDiagnozise(string username, double determinantOfDiagnozise)
             {
+                Console.WriteLine();
                 double resultPercent = Math.Round(determinantOfDiagnozise * 100, 2, MidpointRounding.AwayFromZero); // перевод определителя в проценты, округлённые до сотых
 
                 Console.Write($"{username}, у вас {resultPercent}% правильных ответов: ");
@@ -323,6 +325,7 @@ namespace TestNaDuraka
                 {
                     Console.WriteLine(line);
                 }
+                Console.WriteLine();
             }
             #endregion
 
@@ -336,6 +339,8 @@ namespace TestNaDuraka
 
                 File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + inputQuestion);
                 File.AppendAllText(@"..\..\..\" + "Ответы.txt", Environment.NewLine + inputAnswer);
+
+                Console.WriteLine();
             }
             #endregion
         }
