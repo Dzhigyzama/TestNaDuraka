@@ -113,47 +113,21 @@ namespace TestNaDuraka
 
                 string answer = Console.ReadLine(); // ввод ответа
 
-                bool flagDurak = CheckDurak(answer); // флаг, проверяющий ответ на наличие нечисел, если их нет то false, иначе - true
-
-                while (flagDurak) // если ответ имеет нецифры, то будет выплняться бесконечный цикл, пока пользователь не введёт число
+                while (int.TryParse(answer, out _) == false) // если ответ имеет нецифры, то будет выплняться бесконечный цикл, пока пользователь не введёт число
                 {
                     Console.Write("Введите верное значение (число): ");
                     answer = Console.ReadLine();
-                    flagDurak = CheckDurak(answer); // проверка на нецифры
-                    if (flagDurak == false)
+                    if (int.TryParse(answer, out _) == true)
                     {
                         break;
                     }
                 }
 
-                if (answer == answers[item]) // фильтр, проверяющий правильность ответа, если правильный, то счётчик увеличивается
+                if (Convert.ToInt32(answer) == Convert.ToInt32(answers[item])) // фильтр, проверяющий правильность ответа, если правильный, то счётчик увеличивается
                 {
                     countOfTrueAnswer++;
                 }
                 return countOfTrueAnswer;
-            }
-            #endregion
-
-            #region Проверки на наличие нецифры 
-            static bool CheckDurak(string answer)
-            {
-                bool result = true; // пусть нецифра существует в строке
-                if (answer[0] != '0')
-                {
-                    foreach (char item in answer) // цикл, перебирающий сиволы в строке
-                    {
-                        if (item >= '0' && item <= '9') // фильтр, который проверяет: является ли символ цифрой
-                        {
-                            result = false; // нецифры нет 
-                        }
-                        else
-                        {
-                            result = true; // нецифра есть
-                            break;
-                        }
-                    }
-                }
-                return result;
             }
             #endregion
 
