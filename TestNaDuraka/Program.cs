@@ -6,13 +6,14 @@ namespace TestNaDuraka
         static void Main(string[] args)
         {
             #region Ввод данных пользователя
-            Console.Write("Введите имя пользователя (не более 15 символов): ");
+            Console.Write("Введите имя (непустое) пользователя (не более 15 символов) : ");
             string username = Console.ReadLine(); // имя пользователя
-            while (username.Length > 15)
+            while (username.Length > 15 || username == string.Empty)
             {
                 Console.Write("Неверно, попробуйте снова: ");
                 username = Console.ReadLine();
             }
+            Console.WriteLine();
             #endregion
 
             #region Меню теста
@@ -308,11 +309,22 @@ namespace TestNaDuraka
             {
                 Console.Write("Введите вопрос: ");
                 string inputQuestion = Console.ReadLine();
+
                 Console.Write("Введите ответ на него: ");
                 string inputAnswer = Console.ReadLine();
+                int addAnswer;
+                while (int.TryParse(inputAnswer, out addAnswer) == false)
+                {
+                    Console.Write("Введите число : ");
+                    inputAnswer = Console.ReadLine();
+                    if (int.TryParse(inputQuestion, out addAnswer))
+                    {
+                        break;
+                    }
+                }
 
                 File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + inputQuestion);
-                File.AppendAllText(@"..\..\..\" + "Ответы.txt", Environment.NewLine + inputAnswer);
+                File.AppendAllText(@"..\..\..\" + "Ответы.txt", Environment.NewLine + $"{addAnswer}");
 
                 Console.WriteLine();
             }
