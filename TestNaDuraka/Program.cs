@@ -317,10 +317,6 @@ namespace TestNaDuraka
                 {
                     Console.Write("Введите число : ");
                     inputAnswer = Console.ReadLine();
-                    if (int.TryParse(inputQuestion, out addAnswer))
-                    {
-                        break;
-                    }
                 }
 
                 File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + inputQuestion);
