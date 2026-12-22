@@ -308,7 +308,7 @@ namespace TestNaDuraka
             static void PasteNewQuestion()
             {
                 Console.Write("Введите вопрос: ");
-                string inputQuestion = Console.ReadLine();
+                string addQuestion = Console.ReadLine();
 
                 Console.Write("Введите ответ на него: ");
                 string inputAnswer = Console.ReadLine();
@@ -319,7 +319,7 @@ namespace TestNaDuraka
                     inputAnswer = Console.ReadLine();
                 }
 
-                File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + inputQuestion);
+                File.AppendAllText(@"..\..\..\" + "Вопросы.txt", Environment.NewLine + addQuestion);
                 File.AppendAllText(@"..\..\..\" + "Ответы.txt", Environment.NewLine + $"{addAnswer}");
 
                 Console.WriteLine();
